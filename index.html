@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Catch My Heart, Ray 💘</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #ffe6f2, #ffd6ec);
+  font-family: "Comic Sans MS", cursive;
+  text-align: center;
+  cursor: none;
+}
+
+h1 {
+  color: #ff4da6;
+}
+
+#gameArea {
+  position: relative;
+  width: 100vw;
+  height: 80vh;
+}
+
+#player {
+  position: absolute;
+  font-size: 45px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.heart {
+  position: absolute;
+  font-size: 30px;
+  animation: fall linear;
+}
+
+@keyframes fall {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+#message {
+  font-size: 24px;
+  color: #ff3399;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Catch My Heart, Ray 💖</h1>
+<p>Move your mouse to catch my heart</p>
+<h2 id="score">Hearts: 0</h2>
+<div id="message"></div>
+
+<div id="gameArea">
+  <div id="player">🧺</div>
+</div>
+
+<script>
+let score = 0;
+let player = document.getElementById("player");
+let gameArea = document.getElementById("gameArea");
+let scoreDisplay = document.getElementById("score");
+let messageDisplay = document.getElementById("message");
+
+// Start player in center
+player.style.left = window.innerWidth / 2 + "px";
+player.style.top = window.innerHeight / 2 + "px";
+
+// 🖱 FULL MOUSE FOLLOW
+document.addEventListener("mousemove", function(e) {
+  player.style.left = e.clientX + "px";
+  player.style.top = e.clientY + "px";
+});
+
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+  gameArea.appendChild(heart);
+
+  let fallInterval = setInterval(function() {
+    let heartRect = heart.getBoundingClientRect();
+    let playerRect = player.getBoundingClientRect();
+
+    if (
+      heartRect.bottom >= playerRect.top &&
+      heartRect.top <= playerRect.bottom &&
+      heartRect.left <= playerRect.right &&
+      heartRect.right >= playerRect.left
+    ) {
+      score++;
+      scoreDisplay.innerText = "Hearts: " + score;
+      heart.remove();
+      clearInterval(fallInterval);
+
+      if (score === 10) {
+        messageDisplay.innerText = "你很棒";
+      }
+
+      if (score === 20) {
+        messageDisplay.innerText = "You win, but you already caught my heart 4 years ago <3";
+      }
+    }
+
+    if (heartRect.top > window.innerHeight) {
+      heart.remove();
+      clearInterval(fallInterval);
+    }
+
+  }, 20);
+}
+
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
